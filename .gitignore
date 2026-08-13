@@ -1,0 +1,10 @@
+# XcodeGen generates the project from project.yml — run `xcodegen generate`.
+DiskUsage.xcodeproj/
+
+# Build output
+build/
+DerivedData/
+*.xcuserdatad
+xcuserdata/
+
+.DS_Store
