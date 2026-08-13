@@ -19,23 +19,12 @@ color-mode picker, a filter field and a legend.*
 
 **[DiskUsage 1.0.0 (.dmg)](https://github.com/wcharliebrown/DiskUsage-Mac/releases/latest/download/DiskUsage-1.0.0.dmg)** — universal binary, Apple silicon and Intel, macOS 14+.
 
-The app and disk image are signed with a Developer ID certificate and built with
-the hardened runtime, but they are **not notarized**, so macOS will refuse to
-open it on first launch and say the developer cannot be verified. To run it
-anyway:
+Signed with a Developer ID certificate, built with the hardened runtime, and
+notarized and stapled, so it opens without a Gatekeeper warning. Drag it to
+Applications, then grant Full Disk Access.
 
-1. Try to open it once and dismiss the warning.
-2. System Settings → Privacy & Security → scroll to **Security** → **Open Anyway**.
-
-Or strip the quarantine flag directly:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/DiskUsage.app
-```
-
-Building from source avoids this entirely. Notarization is wired up in
-`scripts/release.sh` and runs automatically once a `DiskUsageNotary` keychain
-profile exists — see the header of that script.
+`scripts/release.sh` produces the release build; it is the only place a real
+certificate is used.
 
 ## Why another one
 
@@ -68,10 +57,9 @@ Requires macOS 14+ and Xcode 16+. Building to a fixed `-derivedDataPath` is
 worth it: Full Disk Access is granted per path, and the default DerivedData
 location contains a hash that changes if the project moves.
 
-Debug builds are ad-hoc signed so a clone works without a certificate.
-`scripts/release.sh` produces the signed, hardened-runtime DMG; it is the only
-place a real Developer ID is used, and the identity is passed on the command
-line rather than committed to `project.yml`.
+Debug builds are ad-hoc signed so a clone works without a certificate. The
+identity used for release builds is passed on the `xcodebuild` command line
+rather than committed to `project.yml`.
 
 ### Full Disk Access
 
