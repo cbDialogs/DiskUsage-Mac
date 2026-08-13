@@ -56,7 +56,7 @@ enum TreeSurgery {
     /// — `cb`, `admin` and `Shared` report identical inodes either way.
     ///
     /// So the inode claim in the residue pass deduplicates everything *inside* a
-    /// firmlinked directory, but cannot recognise the firmlinked directory
+    /// firmlinked directory, but cannot recognize the firmlinked directory
     /// itself. What survives is a shell: `Users` with no children and a few
     /// hundred bytes of its own directory metadata. Those shells are what this
     /// prunes. The bytes involved are negligible; the point is that a treemap

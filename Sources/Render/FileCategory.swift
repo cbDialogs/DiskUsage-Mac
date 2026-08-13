@@ -1,14 +1,14 @@
 import Foundation
 import UniformTypeIdentifiers
 
-/// The colour classes the treemap paints by.
+/// The color classes the treemap paints by.
 ///
 /// Exactly the set the brief names — images, video, audio, code, archives,
 /// documents, other — plus `folder`, which is structural rather than a file type
 /// and is painted as a recessive neutral. `other` is neutral too: it is the
 /// residual slot, so it recedes rather than competing with the six real hues.
-/// That leaves six categorical colours to keep separable, which is what makes
-/// the palette clear its colour-vision gates in both light and dark. See
+/// That leaves six categorical colors to keep separable, which is what makes
+/// the palette clear its color-vision gates in both light and dark. See
 /// `TreemapPalette`.
 enum FileCategory: UInt8, CaseIterable, Sendable {
     case folder = 0
@@ -34,7 +34,7 @@ enum FileCategory: UInt8, CaseIterable, Sendable {
     }
 
     /// The six that carry a hue and therefore need a legend entry.
-    static let colourful: [FileCategory] = [.image, .video, .audio, .code, .archive, .document]
+    static let colorful: [FileCategory] = [.image, .video, .audio, .code, .archive, .document]
 }
 
 /// Maps filenames to categories, cached by extension.

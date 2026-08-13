@@ -3,7 +3,9 @@ DiskUsage.xcodeproj/
 
 # Build output
 build/
+dist/
 DerivedData/
+*.dmg
 *.xcuserdatad
 xcuserdata/
 

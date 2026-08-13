@@ -112,7 +112,7 @@ final class FileCategoryTests: XCTestCase {
 
     private let classifier = FileCategoryClassifier()
 
-    func testRecognisesEachCategory() {
+    func testRecognizesEachCategory() {
         XCTAssertEqual(classifier.category(forFileNamed: "holiday.jpg"), .image)
         XCTAssertEqual(classifier.category(forFileNamed: "clip.mp4"), .video)
         XCTAssertEqual(classifier.category(forFileNamed: "song.flac"), .audio)
@@ -179,7 +179,7 @@ final class TreemapPaletteTests: XCTestCase {
             let index = TreemapPalette.fillIndex(
                 for: rect(kind: .directory), category: .folder, mode: mode,
                 referenceEpoch: 0, maximumDepth: 8)
-            XCTAssertEqual(index, -1, "\(mode) should not colour directories")
+            XCTAssertEqual(index, -1, "\(mode) should not color directories")
         }
     }
 

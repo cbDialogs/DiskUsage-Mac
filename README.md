@@ -1,6 +1,6 @@
 # DiskUsage
 
-A native macOS treemap disk analyser. Every file is a rectangle whose area is
+A native macOS treemap disk analyzer. Every file is a rectangle whose area is
 proportional to the space it actually occupies on disk, with files in the same
 folder grouped together — so "what is eating my SSD" is a question you answer by
 looking, not by reading a table.
@@ -8,12 +8,34 @@ looking, not by reading a table.
 Think GrandPerspective, but modern: Swift 6, SwiftUI shell, Core Graphics
 rendering, no third-party dependencies.
 
-![A whole volume, coloured by file type](docs/treemap-dark.png)
+![A whole volume, colored by file type](docs/treemap-dark.png)
 
 *A 494 GB volume. The large hatched region is free space; the amber hatching is
 space the volume reports as used that no file accounts for. Screenshots here are
 renders of the treemap canvas — the app around it adds a sidebar, breadcrumbs, a
-colour-mode picker, a filter field and a legend.*
+color-mode picker, a filter field and a legend.*
+
+## Download
+
+**[DiskUsage 1.0.0 (.dmg)](https://github.com/wcharliebrown/DiskUsage-Mac/releases/latest/download/DiskUsage-1.0.0.dmg)** — universal binary, Apple silicon and Intel, macOS 14+.
+
+The app and disk image are signed with a Developer ID certificate and built with
+the hardened runtime, but they are **not notarized**, so macOS will refuse to
+open it on first launch and say the developer cannot be verified. To run it
+anyway:
+
+1. Try to open it once and dismiss the warning.
+2. System Settings → Privacy & Security → scroll to **Security** → **Open Anyway**.
+
+Or strip the quarantine flag directly:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/DiskUsage.app
+```
+
+Building from source avoids this entirely. Notarization is wired up in
+`scripts/release.sh` and runs automatically once a `DiskUsageNotary` keychain
+profile exists — see the header of that script.
 
 ## Why another one
 
@@ -46,6 +68,11 @@ Requires macOS 14+ and Xcode 16+. Building to a fixed `-derivedDataPath` is
 worth it: Full Disk Access is granted per path, and the default DerivedData
 location contains a hash that changes if the project moves.
 
+Debug builds are ad-hoc signed so a clone works without a certificate.
+`scripts/release.sh` produces the signed, hardened-runtime DMG; it is the only
+place a real Developer ID is used, and the identity is passed on the command
+line rather than committed to `project.yml`.
+
 ### Full Disk Access
 
 Without it, `~/Library` and most of `/Library` come back empty and totals are
@@ -68,7 +95,7 @@ entry off and on.
 | Breadcrumbs | Navigate back up |
 | Right-click | Reveal in Finder, Copy Path, Move to Trash |
 
-Colour by **file type**, **depth**, or **modification age**. Filter by name or
+Color by **file type**, **depth**, or **modification age**. Filter by name or
 extension (`.dmg` and `*.dmg` match by extension; anything else is a substring),
 and hide items below a size threshold.
 
@@ -126,7 +153,7 @@ The identity reporting behind this is genuinely odd and worth knowing: read as a
 entry of `/`, the directory `Users` reports a *synthetic* inode
 (`1152921500312571350`); read via the Data volume it reports its real one
 (`20292`). One level deeper the two views agree exactly. So inode deduplication
-handles everything *inside* a firmlink but can never recognise the firmlink root
+handles everything *inside* a firmlink but can never recognize the firmlink root
 itself — hence the published table.
 
 ### Hardlinks, and why clones are different
@@ -162,8 +189,8 @@ matter how good the squarification is.
 ### Rendering
 
 A single `NSView` drawing into one layer with Core Graphics — SwiftUI would want
-a view per rectangle, and 30,000 of those does not render. The map is rasterised
-to a `CGImage` whenever layout, size, colour mode or appearance changes;
+a view per rectangle, and 30,000 of those does not render. The map is rasterized
+to a `CGImage` whenever layout, size, color mode or appearance changes;
 `draw(_:)` blits that and paints only the highlight and tooltip on top, so mouse
 tracking is effectively free. Live resize stretches the last image and
 re-renders on release.
@@ -173,7 +200,7 @@ offsets, no per-cell allocation). Because the treemap is a hierarchical
 partition, every ancestor of a rectangle also contains the point, so the deepest
 match wins.
 
-### Colours
+### Colors
 
 The palette was computed, not chosen. A treemap places arbitrary categories side
 by side, so the relevant separation test is *all pairs*, not just adjacent ones.
@@ -184,7 +211,7 @@ The six file-type hues were found by searching OKLCH space under that test:
 | Light (surface `#f4f3f1`) | 14.6 | 18.6 |
 | Dark (surface `#1c1c1b`) | 11.6 | 15.3 |
 
-Both clear the ≥ 8 colour-vision target and the ≥ 15 normal-vision floor. A naive
+Both clear the ≥ 8 color-vision target and the ≥ 15 normal-vision floor. A naive
 eight-hue categorical set scores 3.2 / 7.1 on the same test — pairs that are
 genuinely indistinguishable.
 
@@ -193,21 +220,21 @@ deliberately neutral, which matches what they mean and frees the budget the six
 real types need. Dark is *selected* for the dark surface, not flipped from light
 — dark's usable lightness band is narrower (L 0.48–0.67 against 0.43–0.77).
 
-![Coloured by modification age](docs/treemap-modified.png)
+![Colored by modification age](docs/treemap-modified.png)
 
-*Colouring by modification age uses a single-hue sequential ramp — recent to old
+*Coloring by modification age uses a single-hue sequential ramp — recent to old
 — rather than more categorical hues. Depth works the same way.*
 
 Free space and unattributed space are **hatched** rather than given hues, at
-opposite angles. They are not file types, and a seventh colour would compete with
-the six that carry meaning. Identity is never colour alone: the legend names
+opposite angles. They are not file types, and a seventh color would compete with
+the six that carry meaning. Identity is never color alone: the legend names
 every hue, the sidebar lists every item in text, and hovering names the file.
 
 ![Hover tooltip showing full path and size](docs/treemap-hover.png)
 
 *`/Applications` with "descend into bundles" enabled, hovering a file inside an
 app bundle. Hover highlights the rectangle and names it; nothing on the map is
-labelled by colour alone.*
+labelled by color alone.*
 
 ## Measured
 
@@ -217,7 +244,7 @@ On a 494 GB APFS volume, 1.66M files, 2.1M nodes:
 |---|---|
 | Full scan of `/` | ~15 s, 520% CPU, ~500 MB peak RSS |
 | Layout, 2.1M nodes → ~30k rectangles | ~10 ms |
-| Rasterise | ~37 ms (cached; only on a discrete action) |
+| Rasterize | ~37 ms (cached; only on a discrete action) |
 | Hit test | 0.1 µs vs 56.7 µs linear — **574×** |
 
 Validated against reference tools rather than only against its own tests:
@@ -250,7 +277,7 @@ xcodebuild -scheme DiskUsage -configuration Debug test
 
 - **APFS clones are counted once per copy.** Totals can exceed real disk usage on
   a volume with many clones. See above.
-- **`.raw` colours as a camera-raw image**, so a Docker VM disk reads as
+- **`.raw` colors as a camera-raw image**, so a Docker VM disk reads as
   "Images". `UTType`'s answer is defensible and the system database is not
   overridden on a coin-flip, but it can mislead.
 - **Not sandboxed.** A sandboxed app cannot hold Full Disk Access, and the
@@ -276,3 +303,7 @@ It survived visual checking because those checks rendered offscreen and never
 went through `draw(_:)`, and because **a treemap has no inherent "up"**: the map
 looks equally plausible either way round, and only the interaction gives it away.
 The regression test now goes through the real draw path and pins both.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

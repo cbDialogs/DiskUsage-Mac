@@ -54,11 +54,11 @@ struct ContentView: View {
             ToolbarItem(placement: .principal) { BreadcrumbBar(viewer: viewer) }
 
             ToolbarItem {
-                Picker("Colour", selection: $viewer.colorMode) {
+                Picker("Color", selection: $viewer.colorMode) {
                     ForEach(ColorMode.allCases) { Text($0.label).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                .help("What the colours mean")
+                .help("What the colors mean")
             }
 
             ToolbarItem {
@@ -297,7 +297,7 @@ private struct StatusBar: View {
     }
 }
 
-/// Identity is never colour alone: every hue is named here, the sidebar lists
+/// Identity is never color alone: every hue is named here, the sidebar lists
 /// each item in text, and the hover tooltip names individual files.
 private struct Legend: View {
     var colorScheme: ColorScheme
@@ -309,7 +309,7 @@ private struct Legend: View {
         HStack(spacing: 10) {
             switch mode {
             case .fileType:
-                ForEach(FileCategory.colourful, id: \.rawValue) { category in
+                ForEach(FileCategory.colorful, id: \.rawValue) { category in
                     swatch(Color(cgColor: palette.categoryFills[Int(category.rawValue)]),
                            category.label)
                 }

@@ -1,9 +1,9 @@
 import CoreGraphics
 import Foundation
 
-/// Memoises `TreemapLayout.layout` across resizes and drill-downs.
+/// Memoizes `TreemapLayout.layout` across resizes and drill-downs.
 ///
-/// Because the layout is a pure function, caching it is just memoisation on its
+/// Because the layout is a pure function, caching it is just memoization on its
 /// inputs. The awkward input is the tree itself: `FileNode` is a value type with
 /// no identity, and hashing a million-node tree to build a key would cost more
 /// than the layout it saves. So the caller supplies an `identity` string that

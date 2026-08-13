@@ -135,7 +135,7 @@ private final class ScanEngine: @unchecked Sendable {
 
     /// Guards `claimedInodes` and the duplicate tallies. Separate from
     /// `queueLock` because it is hit far more often — once per multiply-linked
-    /// file — and would otherwise serialise the work stack.
+    /// file — and would otherwise serialize the work stack.
     private let inodeLock = NSLock()
     private var claimedInodes: Set<InodeKey> = []
     private var duplicateCount = 0
@@ -357,7 +357,7 @@ private final class ScanEngine: @unchecked Sendable {
                     // reports a synthetic inode when read through `/` and its
                     // real one when read through the Data volume, so the two
                     // views never match. The published firmlink table is the
-                    // only reliable way to recognise them.
+                    // only reliable way to recognize them.
                     if markResidue, let relative = Firmlinks.dataRelativePath(of: childPath),
                        firmlinkTargets.contains(relative) {
                         continue

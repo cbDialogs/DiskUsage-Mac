@@ -17,7 +17,7 @@ enum ColorMode: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-/// Colours for the treemap, in both appearances.
+/// Colors for the treemap, in both appearances.
 ///
 /// ## How these were chosen
 ///
@@ -29,7 +29,7 @@ enum ColorMode: String, CaseIterable, Identifiable, Sendable {
 /// - light, surface `#f4f3f1`: worst all-pairs CVD ΔE **14.6**, normal-vision **18.6**
 /// - dark, surface `#1c1c1b`: worst all-pairs CVD ΔE **11.6**, normal-vision **15.3**
 ///
-/// Both clear the ΔE ≥ 8 colour-vision target and the ≥ 15 normal-vision floor.
+/// Both clear the ΔE ≥ 8 color-vision target and the ≥ 15 normal-vision floor.
 /// For comparison, a naive eight-hue categorical set scores 3.2 / 7.1 on the
 /// same test — indistinguishable pairs. Getting there needed the category count
 /// held to six: `folder` and `other` are deliberately neutral, which both
@@ -40,7 +40,7 @@ enum ColorMode: String, CaseIterable, Identifiable, Sendable {
 /// the light one — dark's usable lightness band is narrower (L 0.48–0.67 against
 /// 0.43–0.77), so the steps differ.
 ///
-/// Two colours per mode fall below 3:1 against the surface. That is a documented
+/// Two colors per mode fall below 3:1 against the surface. That is a documented
 /// conditional: it obliges visible labelling, which the hover tooltip provides
 /// and the Milestone 4 sidebar will reinforce.
 ///
@@ -136,7 +136,7 @@ enum TreemapPalette {
     }
 
     /// Which fill a rectangle takes, as an index into the mode's table. Returning
-    /// an index rather than a colour is what lets the renderer batch every
+    /// an index rather than a color is what lets the renderer batch every
     /// rectangle sharing a fill into one Core Graphics call.
     static func fillIndex(
         for rect: LaidOutRect,
@@ -145,7 +145,7 @@ enum TreemapPalette {
         referenceEpoch: Int32,
         maximumDepth: Int32
     ) -> Int {
-        // Synthetic capacity nodes are never coloured by type, depth or age —
+        // Synthetic capacity nodes are never colored by type, depth or age —
         // none of those mean anything for "space that holds no files".
         if rect.flags.contains(.freeSpace) { return freeSpaceFillIndex }
         if rect.flags.contains(.unaccounted) { return unaccountedFillIndex }
@@ -156,15 +156,15 @@ enum TreemapPalette {
 
         case .depth:
             guard !rect.isDirectoryLikeKind else { return -1 }
-            // Normalised against the depth actually on screen rather than used
+            // Normalized against the depth actually on screen rather than used
             // as a raw index. Real trees put most files five or more levels
             // down, so a direct mapping pins nearly everything to the darkest
             // step and the ramp stops saying anything. The cost is that the
             // scale is relative to the current view and reslides on drill-down,
             // which for "how deep is this nested" is the more useful reading.
             let span = Double(max(1, maximumDepth - 1))
-            let normalised = Double(max(0, rect.depth - 1)) / span
-            let step = Int((normalised * Double(sequentialStepCount - 1)).rounded())
+            let normalized = Double(max(0, rect.depth - 1)) / span
+            let step = Int((normalized * Double(sequentialStepCount - 1)).rounded())
             return min(max(step, 0), sequentialStepCount - 1)
 
         case .modificationAge:

@@ -5,7 +5,7 @@ import SwiftUI
 /// This is also the "table view" the palette's contrast check asks for: two of
 /// the six fills sit below 3:1 against the surface, and the documented relief is
 /// visible labelling. Every item on screen is named and sized in text here, so
-/// nothing is ever identified by colour alone.
+/// nothing is ever identified by color alone.
 struct SidebarView: View {
     @Bindable var viewer: ViewerModel
 

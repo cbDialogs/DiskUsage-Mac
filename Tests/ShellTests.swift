@@ -135,7 +135,7 @@ final class VolumeInventoryTests: XCTestCase {
         }
     }
 
-    func testVolumeRootIsRecognisedButSubfoldersAreNot() {
+    func testVolumeRootIsRecognizedButSubfoldersAreNot() {
         let root = VolumeInventory.capacity(forScanRoot: "/")
         XCTAssertNotNil(root)
         XCTAssertTrue(root?.isVolumeRoot ?? false)

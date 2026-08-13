@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 /// Presentation state for a finished scan: where the user has drilled to, what
-/// is filtered, how the map is coloured, and what is selected.
+/// is filtered, how the map is colored, and what is selected.
 ///
 /// Drill-down is stored as a *route* of names rather than a `FileNode`, so it
 /// survives a rescan and keys the layout cache cheaply.

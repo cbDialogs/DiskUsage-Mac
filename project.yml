@@ -9,7 +9,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.1"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: NO
 
@@ -29,7 +29,12 @@ targets:
         # measuring every byte on a volume. Sources/App/FullDiskAccess.swift
         # documents exactly what App Store distribution would require.
         ENABLE_APP_SANDBOX: NO
+        # Debug builds are ad-hoc signed so anyone can clone and run. Release
+        # builds enable the hardened runtime, which notarization requires; the
+        # Developer ID identity is passed on the xcodebuild command line so the
+        # project stays buildable without a certificate. See scripts/release.sh.
         ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_HARDENED_RUNTIME[config=Release]: YES
         CODE_SIGN_IDENTITY: "-"
         CODE_SIGN_STYLE: Automatic
         DEAD_CODE_STRIPPING: YES

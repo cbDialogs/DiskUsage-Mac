@@ -19,7 +19,7 @@ protocol TreemapViewDelegate: AnyObject {
 /// **The map is painted once into an image, not once per event.** Hover fires on
 /// every mouse move, and repainting 30,000 rectangles at that rate is wasteful
 /// even when each paint is only a few milliseconds. The map is rendered to a
-/// `CGImage` whenever the layout, size, colour mode or appearance changes;
+/// `CGImage` whenever the layout, size, color mode or appearance changes;
 /// `draw(_:)` blits that and paints only the highlight and tooltip on top, which
 /// keeps mouse tracking effectively free.
 final class TreemapView: NSView {
@@ -45,7 +45,7 @@ final class TreemapView: NSView {
     private var fillIndices: [Int] = []
     private var categories: [FileCategory] = []
     /// Rect indices ordered by depth then fill, so the renderer can batch by
-    /// colour without breaking painter's order — every rectangle at a given
+    /// color without breaking painter's order — every rectangle at a given
     /// depth is disjoint from its peers, so only depth ordering matters.
     private var drawOrder: [Int32] = []
     private var hitIndex: TreemapHitIndex?
@@ -173,7 +173,7 @@ final class TreemapView: NSView {
         context.setFillColor(palette.canvasBackground)
         context.fill(bounds)
 
-        // Re-laying out and re-rasterising a million-node tree on every frame of
+        // Re-laying out and re-rasterizing a million-node tree on every frame of
         // a window drag is not worth it. Stretch the last good image instead and
         // render properly once the drag ends.
         if inLiveResize, let baseImage {
@@ -277,7 +277,7 @@ final class TreemapView: NSView {
     }
 
     /// Batched fills: rectangles are visited in depth order, and within a depth
-    /// every run sharing a fill colour goes out as one `fill(_:)` call. That
+    /// every run sharing a fill color goes out as one `fill(_:)` call. That
     /// turns ~30,000 individual fills into a few dozen.
     ///
     /// Directories are filled even though their children cover everything but a
@@ -324,7 +324,7 @@ final class TreemapView: NSView {
         if index == TreemapPalette.unaccountedFillIndex { return palette.unaccountedFill }
         if index < 0 {
             // Directories in a sequential mode: neutral, so the ramp reads as
-            // one scale rather than competing with structural colour.
+            // one scale rather than competing with structural color.
             return palette.categoryFills[Int(FileCategory.folder.rawValue)]
         }
         switch colorMode {
@@ -337,10 +337,10 @@ final class TreemapView: NSView {
 
     /// Hatches the synthetic capacity regions.
     ///
-    /// Texture rather than another colour: free space is not a seventh file
+    /// Texture rather than another color: free space is not a seventh file
     /// type, and giving it a hue would put it in competition with the six that
-    /// carry meaning. Hatching also survives colour-vision differences and
-    /// greyscale printing, which is the reason the palette guidance keeps a
+    /// carry meaning. Hatching also survives color-vision differences and
+    /// grayscale printing, which is the reason the palette guidance keeps a
     /// texture fill in reserve for exactly this case. The two regions run at
     /// opposite angles so they stay distinguishable from each other.
     private func drawCapacityHatching(in context: CGContext, palette: TreemapPalette.Resolved) {
